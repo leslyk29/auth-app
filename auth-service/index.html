@@ -13,7 +13,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #f5f5f5;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -36,7 +36,7 @@ body {
 }
 
 .logo h1 {
-    color: #667eea;
+    color: #2563eb;
     font-size: 32px;
     font-weight: 700;
 }
@@ -93,8 +93,8 @@ input[type="tel"] {
 
 input:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .btn {
@@ -110,13 +110,13 @@ input:focus {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3c8b 0%, #2563eb 100%);
     color: white;
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
 }
 
 .btn-primary:disabled {
@@ -127,12 +127,12 @@ input:focus {
 
 .btn-secondary {
     background: transparent;
-    color: #667eea;
-    border: 2px solid #667eea;
+    color: #2563eb;
+    border: 2px solid #2563eb;
 }
 
 .btn-secondary:hover {
-    background: #667eea;
+    background: #2563eb;
     color: white;
 }
 
@@ -153,7 +153,7 @@ input:focus {
 }
 
 .link a {
-    color: #667eea;
+    color: #2563eb;
     text-decoration: none;
     font-weight: 600;
 }
@@ -210,7 +210,7 @@ input:focus {
 
 .spinner {
     border: 3px solid #f3f3f3;
-    border-top: 3px solid #667eea;
+    border-top: 3px solid #2563eb;
     border-radius: 50%;
     width: 30px;
     height: 30px;
@@ -247,7 +247,7 @@ input:focus {
 }
 
 .user-info {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3c8b 0%, #2563eb 100%);
     padding: 30px;
     border-radius: 12px;
     color: white;
@@ -275,7 +275,7 @@ input:focus {
     background: #f8f9fa;
     padding: 20px;
     border-radius: 12px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #2563eb;
 }
 
 .info-card h4 {
@@ -336,14 +336,191 @@ input:focus {
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+        max-width: 100%;
+    }
+    
+    .logo h1 {
+        font-size: 24px;
+    }
+    
+    .logo p {
+        font-size: 12px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    label {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+    
+    .btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .dashboard-container {
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .dashboard-header h2 {
+        font-size: 22px;
+    }
+    
+    .user-info {
+        padding: 20px;
+    }
+    
+    .user-info h3 {
+        font-size: 18px;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .name-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .logo {
+        margin-bottom: 20px;
+    }
+    
+    .logo h1 {
+        font-size: 20px;
+    }
+    
+    .logo p {
+        font-size: 11px;
+    }
+    
+    .form-group {
+        margin-bottom: 12px;
+    }
+    
+    label {
+        font-size: 12px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+        padding: 10px 12px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+    
+    .btn {
+        padding: 11px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+    
+    .link {
+        margin-top: 15px;
+        font-size: 12px;
+    }
+    
+    .dashboard-container {
+        padding: 15px;
+        border-radius: 15px;
+        max-width: 100%;
+    }
+    
+    .dashboard-header {
+        margin-bottom: 20px;
+    }
+    
+    .dashboard-header h2 {
+        font-size: 18px;
+    }
+    
+    .user-info {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .user-info h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+    
+    .user-info p {
+        font-size: 13px;
+        margin: 3px 0;
+    }
+    
+    .info-card {
+        padding: 15px;
+    }
+    
+    .info-card h4 {
+        font-size: 11px;
+    }
+    
+    .info-card p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 320px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .btn {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
     </style>
 </head>
 <body>
     <!-- Login Page -->
     <div id="loginPage" class="container page active">
         <div class="logo">
-            <h1> Auth System</h1>
-            <p>Virtual Card Financial System</p>
+            <h1>  Login</h1>
+            <!-- <p>Virtual Card System</p> -->
         </div>
 
         <div id="loginAlert" class="alert"></div>
@@ -351,7 +528,7 @@ input:focus {
         <form id="loginForm">
             <div class="form-group">
                 <label for="loginEmail">Email Address</label>
-                <input type="email" id="loginEmail" required placeholder="john.doe@example.com">
+                <input type="email" id="loginEmail" required placeholder="me@example.com">
             </div>
 
             <div class="form-group password-toggle">

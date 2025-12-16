@@ -16,7 +16,7 @@ function toPublicUser(row) {
   };
 }
 
-async function register({ email, password, name }) {
+async function register({ email, password, name, phone_number }) {
   if (!email || !password) throw new Error('Email and password are required');
   if (!ValidationUtil.isValidEmail(email)) throw new Error('Invalid email address');
   const pwdCheck = PasswordUtil.validate(password);
@@ -26,7 +26,7 @@ async function register({ email, password, name }) {
   if (existing) throw new Error('User already exists');
 
   const passwordHash = await PasswordUtil.hash(password);
-  const user = await userRepo.createUser({ email, passwordHash, name });
+  const user = await userRepo.createUser({ email, passwordHash, name, phone_number });
 
   const tokens = JwtUtil.generateTokenPair(user.id, user.email);
   return { user: toPublicUser(user), tokens };

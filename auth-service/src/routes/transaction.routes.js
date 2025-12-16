@@ -133,4 +133,30 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// PATCH - Update transaction (status or description)
+router.patch('/:id', async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const transactionId = req.params.id;
+    const updates = req.body;
+
+    const updated = await transactionService.updateTransaction(transactionId, userId, updates);
+
+    res.status(200).json({
+      status: 'success',
+      data: { transaction: updated },
+      message: 'Transaction updated successfully',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    const statusCode = error.message === 'Transaction not found' ? 404 : 
+                       error.message.includes('Unauthorized') ? 403 : 400;
+    res.status(statusCode).json({
+      status: 'error',
+      message: error.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
 module.exports = router;

@@ -12,7 +12,6 @@ async function createTransaction({
   userId,
   cardId,
   amount,
-  currency,
   merchantName,
   transactionType,
   status,
@@ -23,16 +22,15 @@ async function createTransaction({
     const id = uuidv4();
     const sql = `
       INSERT INTO transactions (
-        id, user_id, card_id, amount, currency, merchant_name,
-         transaction_type, status, description,
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        id, user_id, card_id, amount, merchant_name,
+        transaction_type, status, description
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `;
     await pool.execute(sql, [
       id,
       userId,
       cardId,
       amount,
-      currency,
       merchantName,
       transactionType || 'payment',
       status || 'pending',

@@ -42,6 +42,7 @@
       const firstName = document.getElementById('firstName').value;
       const lastName = document.getElementById('lastName').value;
       const email = document.getElementById('registerEmail').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
       const password = document.getElementById('registerPassword').value;
       const confirmPassword = document.getElementById('confirmPassword').value;
       const btn = document.getElementById('registerBtn');
@@ -58,7 +59,7 @@
         const name = `${firstName} ${lastName}`.trim();
         const resp = await fetch(`${API_AUTH_URL}/register`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password })
+          body: JSON.stringify({ name, email, password, phone_number: phoneNumber || null })
         });
         const ct = resp.headers.get('content-type');
         const data = ct && ct.includes('application/json') ? await resp.json() : { message: await resp.text() };

@@ -28,39 +28,28 @@ class TransactionService {
       if (transactionData.amount <= 0) {
         throw new Error('Transaction amount must be greater than 0');
       }
-  
-      // Validate currency
-      const validCurrencies = ['USD', 'EUR', 'CFA'];
-      if (!validCurrencies.includes(transactionData.currency)) {
-        throw new Error('Invalid currency');
-      }
-  
-    
-  
+      // Prepare transaction values
+      const status = transactionData.status || 'pending';
+      const transactionType = transactionData.transactionType || 'payment';
+
       // Create transaction
       const transaction = await transactionRepository.createTransaction({
         userId,
         cardId: transactionData.cardId,
         amount: transactionData.amount,
-        currency: transactionData.currency,
         merchantName: transactionData.merchantName,
-        merchantCategory: transactionData.merchantCategory,
-        transactionType: 'payment',
+        transactionType,
         status,
         description: transactionData.description,
-        location: transactionData.metadata?.location,
-        deviceId: transactionData.metadata?.deviceId,
-        ipAddress: transactionData.metadata?.ipAddress,
-        fraudScore,
       });
-  
+
       // Update card balance if transaction completed
       if (status === 'completed') {
         await cardRepository.updateCard(card.id, {
-          currentBalance: parseFloat(card.current_balance) + parseFloat(transactionData.amount)
+          currentBalance: parseFloat(card.current_balance || 0) - parseFloat(transactionData.amount)
         });
       }
-  
+
       return transaction;
     }
   
@@ -110,6 +99,39 @@ class TransactionService {
   
     async getTransactionStats(userId) {
       return await transactionRepository.getStatsByUserId(userId);
+    }
+
+    async updateTransaction(transactionId, userId, updates = {}) {
+      const transaction = await transactionRepository.findById(transactionId);
+
+      if (!transaction) {
+        throw new Error('Transaction not found');
+      }
+
+      if (transaction.user_id !== userId) {
+        throw new Error('Unauthorized to update this transaction');
+      }
+
+      // Only allow updating status (e.g., pending -> cancelled/completed) and description
+      const allowed = {};
+      if (typeof updates.status === 'string') allowed.status = updates.status;
+      if (typeof updates.description !== 'undefined') allowed.description = updates.description;
+
+      if (Object.keys(allowed).length === 0) return transaction;
+
+      const updated = await transactionRepository.updateTransaction(transactionId, allowed);
+
+      // If status changed to completed, update card balance
+      if (allowed.status === 'completed' && transaction.status !== 'completed') {
+        const card = await cardRepository.findById(transaction.card_id);
+        if (card) {
+          await cardRepository.updateCard(card.id, {
+            currentBalance: parseFloat(card.current_balance || 0) - parseFloat(transaction.amount)
+          });
+        }
+      }
+
+      return updated;
     }
   }
   

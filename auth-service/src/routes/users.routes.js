@@ -164,6 +164,50 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
+// PATCH - Verify KYC for current user
+router.patch('/:id/verify-kyc', async (req, res) => {
+  try {
+    const requestedUserId = req.params.id;
+    const currentUserId = req.user.userId;
+
+    // Users can verify their own KYC
+    if (requestedUserId !== currentUserId) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'Unauthorized to verify KYC for this user',
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    const updatedUser = await userRepository.updateUser(requestedUserId, {
+      kyc_status: 'verified',
+    });
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found',
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    const { password_hash, ...userWithoutPassword } = updatedUser;
+
+    res.status(200).json({
+      status: 'success',
+      data: { user: userWithoutPassword },
+      message: 'KYC verified successfully',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
 // DELETE - Delete user (Soft delete - mark as deleted)
 router.delete('/:id', async (req, res) => {
   try {

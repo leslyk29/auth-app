@@ -8,12 +8,12 @@ function mapDbError(err) {
   return e;
 }
 
-async function createUser({ email, passwordHash, name, role }) {
+async function createUser({ email, passwordHash, name, phone_number, role }) {
   try {
     const pool = getPool();
     const id = uuidv4();
-    const sql = `INSERT INTO users (id, email, password_hash, name, role) VALUES (?, ?, ?, ?, ?)`;
-    await pool.execute(sql, [id, email, passwordHash, name || null, role || 'user']);
+    const sql = `INSERT INTO users (id, email, password_hash, name, phone_number, role) VALUES (?, ?, ?, ?, ?, ?)`;
+    await pool.execute(sql, [id, email, passwordHash, name || null, phone_number || null, role || 'user']);
     return findById(id);
   } catch (err) {
     throw mapDbError(err);
@@ -49,6 +49,8 @@ async function updateUser(id, updates) {
     if (typeof updates.passwordHash === 'string') { fields.push('password_hash = ?'); values.push(updates.passwordHash); }
     if (typeof updates.name !== 'undefined') { fields.push('name = ?'); values.push(updates.name); }
     if (typeof updates.account_status === 'string') { fields.push('account_status = ?'); values.push(updates.account_status); }
+    if (typeof updates.kyc_status === 'string') { fields.push('kyc_status = ?'); values.push(updates.kyc_status); }
+    if (typeof updates.phone_number !== 'undefined') { fields.push('phone_number = ?'); values.push(updates.phone_number); }
     if (typeof updates.role === 'string') { fields.push('role = ?'); values.push(updates.role); }
     if (fields.length === 0) return findById(id);
     const sql = `UPDATE users SET ${fields.join(', ')} WHERE id = ?`;
